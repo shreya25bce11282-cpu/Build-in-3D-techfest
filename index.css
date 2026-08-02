@@ -67,21 +67,23 @@ h1, h2, h3 {
   text-transform: uppercase;
 }
 
+/* Enhanced Contrast for Hero Text */
 .hero-title {
   font-size: clamp(3rem, 8vw, 7rem);
   font-weight: 700;
   line-height: 1.1;
   color: #fff;
-  text-shadow: 0 0 20px var(--accent-cyan), 0 0 40px var(--accent-magenta);
+  text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.9), 0 0 20px var(--accent-cyan);
   margin-bottom: 0.5rem;
+  letter-spacing: -2px;
 }
 
 .subtitle {
   font-size: clamp(1rem, 2vw, 1.5rem);
-  color: var(--accent-cyan);
+  color: #e0fff8;
   letter-spacing: 5px;
-  font-weight: 600;
-  text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+  font-weight: 700;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 1), 0 0 10px rgba(0, 255, 204, 0.5);
 }
 
 .section-title {
@@ -90,48 +92,54 @@ h1, h2, h3 {
   margin-bottom: 1.5rem;
   color: #fff;
   letter-spacing: 2px;
+  text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.8);
 }
 
+/* Enhanced Contrast for Glass Cards */
 .glass-card {
-  background: rgba(10, 10, 15, 0.5);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-left: 3px solid var(--accent-cyan);
-  border-radius: 4px;
+  background: rgba(5, 5, 8, 0.85); /* Significantly darker for contrast */
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: 8px;
   padding: 3rem;
-  max-width: 550px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  max-width: 600px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(0, 255, 204, 0.05);
   text-align: left;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
 }
 
 .glass-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 30px 60px rgba(0, 255, 204, 0.2);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 255, 204, 0.3);
   border-left-color: var(--accent-magenta);
 }
 
 .section:nth-child(even) .glass-card {
   text-align: right;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  border-right: 3px solid var(--accent-magenta);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: 4px solid var(--accent-magenta);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(255, 0, 127, 0.05);
 }
 .section:nth-child(even) .glass-card:hover {
   border-right-color: var(--accent-cyan);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 0, 127, 0.3);
 }
 
 .glass-card p {
-  line-height: 1.7;
-  color: #e0e0e0;
-  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #f0f0f0; /* Brighter text */
+  font-size: 1.25rem;
   font-weight: 500;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8); /* Added subtle shadow for legibility */
 }
 
+/* Button Improvements */
 .btn {
   display: inline-block;
   margin-top: 2rem;
-  padding: 1rem 3rem;
+  padding: 1.2rem 3.5rem;
   font-family: 'Syncopate', sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
@@ -139,12 +147,14 @@ h1, h2, h3 {
   color: #000;
   background: var(--accent-cyan);
   border: none;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.3s ease;
   text-decoration: none;
   box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
   position: relative;
   z-index: 1;
+  overflow: hidden;
 }
 
 .btn::before {
@@ -156,12 +166,13 @@ h1, h2, h3 {
   height: 100%;
   background: var(--accent-magenta);
   z-index: -1;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .btn:hover {
   color: #fff;
-  box-shadow: 0 0 30px rgba(255, 0, 127, 0.6);
+  box-shadow: 0 0 40px rgba(255, 0, 127, 0.8);
+  transform: scale(1.05);
 }
 
 .btn:hover::before {
