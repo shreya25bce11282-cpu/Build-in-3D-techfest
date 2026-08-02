@@ -4,6 +4,7 @@ import { EffectComposer, Bloom, ChromaticAberration, Noise, Vignette } from '@re
 import { BlendFunction } from 'postprocessing';
 import Experience from './components/Experience';
 import Overlay from './components/Overlay';
+
 function App() {
   return (
     <>
@@ -26,4 +27,5 @@ function App() {
     </>
   );
 }
+
 export default App;
